@@ -113,13 +113,17 @@ function viewHouse(store) {
   const months5 = state.months;
   const totals5 = months5.map(function (m) { return monthTotal(state, m); });
   const upcoming = state.bills.filter(function (b) { return !b.paid; }).slice(0, 3);
+  // November against October, for the cover line: October cost $3,491.00.
+  const octTotal = month === "Nov" ? monthTotal(state, "Oct") : 0;
 
   let h = "";
   h += '<section class="story"><p class="kicker">' + esc(state.family.today) + ' · ' + esc(state.family.place) + '</p>'
     + '<h1>November at the Alvarez house</h1>'
     + '<p class="lede">Daniel and Priya brought home <strong>' + money(state.income.total) + '</strong>, '
     + 'spent <strong>' + money(spent) + '</strong> across eight rooms, put <strong>' + money(saved) + '</strong> aside, '
-    + 'and still have <strong>' + money(left) + '</strong> unassigned — this is the house that money built.</p></section>';
+    + 'and still have <strong>' + money(left) + '</strong> unassigned'
+    + (month === "Nov" ? ' — October cost <strong>' + money(octTotal) + '</strong>, so November ran <strong>' + money(spent - octTotal) + '</strong> dearer' : '')
+    + ' — this is the house that money built.</p></section>';
 
   h += '<section class="ledger-strip" aria-label="November at a glance">'
     + '<div><span>Brought home</span><strong>' + money(state.income.total) + '</strong></div>'
@@ -235,6 +239,17 @@ function viewLedger(store) {
     + state.members.map(function (m) { return '<strong>' + m + '</strong> ' + money(perMember[m]); }).join(' · ')
     + '. The four add up to the month total, ' + money(total) + '.</p>';
 
+  h += '<section><table class="ledger"><thead><tr><th>Date</th><th>What</th><th>Room</th><th class="num">Amount</th><th><span class="sr">Delete</span></th></tr></thead><tbody>'
+    + (rows.length ? rows.map(function (t) {
+        const c = catById(state, t.cat);
+        return '<tr><td>' + esc(t.d) + '</td><td>' + esc(t.label) + '</td><td>' + esc(c.room) + '</td>'
+          + '<td class="num">' + money(t.amount) + '</td>'
+          + '<td><button class="del" data-action="del-txn" data-d="' + esc(t.d) + '" data-label="' + esc(t.label) + '" data-amount="' + t.amount + '" aria-label="Delete ' + esc(t.label) + '">&times;</button></td></tr>';
+      }).join("") : '<tr><td colspan="5" class="empty">Nothing matches — try another search, or another room.</td></tr>')
+    + '</tbody></table></section>';
+
+  // Add-a-line sits under the table now, so the ledger itself — the
+  // fifty-one lines — is what the first screen shows.
   h += '<section class="add-line"><h2>Add a line</h2>'
     + '<form id="add-txn" class="add-form">'
     + '<div class="field"><label for="add-day">Day</label><input id="add-day" type="number" min="1" max="30" value="29" required></div>'
@@ -244,15 +259,6 @@ function viewLedger(store) {
     + '</select></div>'
     + '<div class="field"><label for="add-amount">Amount ($)</label><input id="add-amount" type="number" min="0.01" step="0.01" placeholder="0.00" required></div>'
     + '<button class="btn primary" type="submit">Write it in</button></form></section>';
-
-  h += '<section><table class="ledger"><thead><tr><th>Date</th><th>What</th><th>Room</th><th class="num">Amount</th><th><span class="sr">Delete</span></th></tr></thead><tbody>'
-    + (rows.length ? rows.map(function (t) {
-        const c = catById(state, t.cat);
-        return '<tr><td>' + esc(t.d) + '</td><td>' + esc(t.label) + '</td><td>' + esc(c.room) + '</td>'
-          + '<td class="num">' + money(t.amount) + '</td>'
-          + '<td><button class="del" data-action="del-txn" data-d="' + esc(t.d) + '" data-label="' + esc(t.label) + '" data-amount="' + t.amount + '" aria-label="Delete ' + esc(t.label) + '">&times;</button></td></tr>';
-      }).join("") : '<tr><td colspan="5" class="empty">Nothing matches — try another search, or another room.</td></tr>')
-    + '</tbody></table></section>';
   return h;
 }
 
@@ -383,8 +389,8 @@ function viewReports(store) {
   let h = '<section class="story"><p class="kicker">The Year So Far · December to November</p>'
     + '<h1>Twelve months in one picture</h1>'
     + '<p class="lede">The house spent <strong>' + money(twelveTotal) + '</strong> in twelve months — '
-    + money(avg12) + ' a month on average. ' + worstMonth + ' was the dearest month, ' + bestMonth + ' the lightest. '
-    + 'The kept rate — the share of income the family kept — has risen every single month of the year.</p></section>';
+    + money(avg12) + ' a month on average. ' + worstMonth + ' was dearest, ' + bestMonth + ' lightest, '
+    + 'and the kept rate rose every month of the year.</p></section>';
 
   h += '<section class="ledger-strip" aria-label="Twelve-month totals">'
     + '<div><span>Twelve-month total</span><strong>' + money(twelveTotal) + '</strong></div>'

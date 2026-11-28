@@ -63,7 +63,7 @@ nav a.active { border-bottom-color: var(--amber); color: #fff; }
 
 /* ---- Page ---- */
 main { max-width: 1020px; margin: 0 auto; padding: 2px 20px 40px; }
-section { margin: 12px 0; }
+section { margin: 10px 0; }
 .kicker {
   text-transform: uppercase; letter-spacing: 0.14em; font-size: 12.5px;
   color: var(--terra); margin: 0 0 8px; font-weight: 700;
@@ -88,7 +88,7 @@ h2 { font-size: 24px; line-height: 1.2; margin: 0 0 10px; }
 .house-wrap { border-top: 2px solid var(--ink); padding-top: 8px; }
 .house-wrap h2 { margin-bottom: 4px; }
 .house-wrap .section-note { margin: 0 0 8px; }
-.house { width: 100%; height: auto; max-height: 360px; display: block; background: var(--paper-2); border: 1px solid var(--rule); }
+.house { width: 100%; height: auto; max-height: 340px; display: block; background: var(--paper-2); border: 1px solid var(--rule); }
 .roof { fill: var(--terra); }
 .chimney { fill: #a85a3c; }
 .house-title { font-size: 26px; font-weight: 700; fill: #fffdf6; text-anchor: middle; }
@@ -191,7 +191,7 @@ table.ledger { width: 100%; border-collapse: collapse; font-variant-numeric: tab
   text-align: left; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
   color: var(--faint); border-bottom: 2px solid var(--ink); padding: 8px 10px 8px 0;
 }
-.ledger td { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--rule); }
+.ledger td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--rule); }
 .ledger .num { text-align: right; white-space: nowrap; }
 .ledger td.empty { color: var(--faint); font-style: italic; padding: 18px 0; }
 .del {
